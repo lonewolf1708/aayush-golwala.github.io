@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aayush Golwala | Space Engineering Portfolio & Orbital Dynamics</title>
+  <meta name="description" content="Portfolio of Aayush Golwala - MSc Space Engineering Student at Politecnico di Milano, Endurosat 8U CubeSat Team Lead, Space Propulsion & Orbital Dynamics Engineer.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+
+  <!-- Space Particle Canvas -->
+  <canvas id="space-canvas"></canvas>
+  <div class="grid-overlay"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-logo-icon">AG</div>
+      <div>
+        <div class="nav-title">AAYUSH GOLWALA</div>
+        <div class="nav-subtitle">SPACE ENGINEER // ORBITAL DYNAMICS</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link active">Telemetry</a></li>
+      <li><a href="#projects" class="nav-link">Missions</a></li>
+      <li><a href="#timeline" class="nav-link">Timeline</a></li>
+      <li><a href="#skills" class="nav-link">Systems Matrix</a></li>
+      <li><a href="#recruiter-hub" class="nav-link">Recruiter Portal</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="telemetry-badge">
+        <span class="status-dot"></span>
+        <span id="telemetry-status">MILAN SSO: ACTIVE</span>
+      </div>
+      <button class="btn btn-outline btn-icon-only" id="audio-toggle-btn" title="Toggle Sci-Fi Ambience Sound">🔊</button>
+      <button class="btn btn-primary" id="hosting-guide-btn">Free Hosting Guide 🚀</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">✨ MSC SPACE ENGINEERING @ POLITECNICO DI MILANO</div>
+        <h1 class="hero-name">Designing Next-Gen Spacecraft & Propulsion</h1>
+        <p class="hero-bio">
+          Aerospace Engineer specializing in satellite AIT, orbital dynamics propagation, 
+          rocket propulsion design, and space mission systems engineering.
+          Former Space Cadet Team Lead at EnduroSat and Propulsion Researcher at SpLab.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Missions & Simulations</a>
+          <button class="btn btn-outline" id="view-resume-btn">📄 View PDF Resume</button>
+          <button class="btn btn-outline" id="share-link-btn">🔗 Copy Share Link</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-satellites">47,000</div>
+            <div class="stat-label">Ring Constellation Satellites</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100 kN</div>
+            <div class="stat-label">Solid Rocket Motor Sizing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">8U</div>
+            <div class="stat-label">EnduroSat CubeSat AIT Lead</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orbital Dynamics Simulator HUD Widget -->
+      <div class="glass-panel sim-hud-card">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🛰️ ORBITAL DYNAMICS PROPAGATOR</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="sim-mode-collider">Particle Ring</button>
+            <button class="sim-btn" id="sim-mode-cubesat">8U CubeSat</button>
+            <button class="sim-btn" id="sim-mode-thermal">Nozzle Thermal</button>
+          </div>
+        </div>
+        <canvas id="orbit-sim-canvas"></canvas>
+        <div class="sim-telemetry-readout">
+          <div class="telemetry-row">
+            <span>ORBIT ALTITUDE:</span>
+            <span id="readout-alt">1,000 km SSO</span>
+          </div>
+          <div class="telemetry-row">
+            <span>GRAVITY MODEL:</span>
+            <span id="readout-grav">J2–J6 Zonal + 4x4</span>
+          </div>
+          <div class="telemetry-row">
+            <span>RELATIVE DRIFT:</span>
+            <span id="readout-drift">&lt; 1.0 km/day</span>
+          </div>
+          <div class="telemetry-row">
+            <span>DELTA-V BUDGET:</span>
+            <span id="readout-dv">mN-Class Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-tag">// ENGINEERING MISSIONS & RESEARCH</span>
+        <h2 class="section-title">Featured Projects & Simulations</h2>
+      </div>
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">CONCEPT 2026 // MATLAB & STK</div>
+            <h3 class="project-card-title">Space-Based Particle Collider Dynamics</h3>
+            <p class="project-description">
+              Engineered a 3-layer orbital propagation and feasibility suite in MATLAB for a 47,000-satellite ring constellation in 1,000 km SSO. Modeled J2–J6 zonal gravity, 4x4 tesseral gravity, Jacchia atmospheric drag, Solar Radiation Pressure (SRP), and 3rd-body perturbations. Evaluated 1-km baseline proximity flying.
+            </p>
+            <div class="mini-canvas-container">
+              <canvas id="canvas-collider"></canvas>
+            </div>
+            <div class="project-tags">
+              <span class="tag">MATLAB</span>
+              <span class="tag">STK</span>
+              <span class="tag">J2-J6 Perturbations</span>
+              <span class="tag">Constellations</span>
+              <span class="tag">Delta-V Budgeting</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="collider">Interactive View</button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">ENDUROSAT // JUL - AUG 2026</div>
+            <h3 class="project-card-title">8U CubeSat AIT & 360° Payload Integrator</h3>
+            <p class="project-description">
+              Led Assembly, Integration, and Testing (AIT) of an 8U CubeSat platform using real EnduroSat Gen bus hardware and Spacedev software. Integrated a 360° rotating camera mount payload mechanism, verifying mechanical interface, actuation, optical performance, and telemetry downlink.
+            </p>
+            <div class="mini-canvas-container">
+              <canvas id="canvas-cubesat"></canvas>
+            </div>
+            <div class="project-tags">
+              <span class="tag">EnduroSat Bus</span>
+              <span class="tag">Spacedev</span>
+              <span class="tag">360° Camera Payload</span>
+              <span class="tag">AIT & Telemetry</span>
+              <span class="tag">Ground Station</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="cubesat">Rotate 360° Camera</button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">POLITECNICO DI MILANO // 2026</div>
+            <h3 class="project-card-title">100 kN Solid Rocket Motor Thermal Sizing</h3>
+            <p class="project-description">
+              Designed a 100 kN solid rocket motor steady-state heat transfer characterization model at the nozzle throat and self-contained water-cooled jacket assembly. Conducted Monte Carlo sensitivity analysis to assess ballistic robustness and verify compliance with Maximum Expected Operating Pressure (MEOP).
+            </p>
+            <div class="mini-canvas-container">
+              <canvas id="canvas-thermal"></canvas>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Solid Rocket Motor</span>
+              <span class="tag">Nozzle Throat CFD/Heat</span>
+              <span class="tag">Monte Carlo MEOP</span>
+              <span class="tag">Water Jacket Design</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="thermal">Inspect Thermal Map</button>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">KINGSTON UNIVERSITY // DISSERTATION</div>
+            <h3 class="project-card-title">Hybrid Rocket Engine ECT Test Analysis</h3>
+            <p class="project-description">
+              Analyzed Electrical Capacitance Tomography (ECT) data of cold and hot flow tests on a hybrid rocket engine with varying fuel grain bore sizes. Gained hands-on experience in HRE design, manufacture, test bench setup, and high-speed data acquisition system operation.
+            </p>
+            <div class="mini-canvas-container">
+              <canvas id="canvas-ect"></canvas>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Hybrid Rocket Engine</span>
+              <span class="tag">Tomography (ECT)</span>
+              <span class="tag">Hot & Cold Flow</span>
+              <span class="tag">Test Bench DAQ</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="ect">View ECT Burn Pattern</button>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">ANDURAX // PROPULSION INTERN</div>
+            <h3 class="project-card-title">Spaceplane Hypergolic Propulsion Thruster</h3>
+            <p class="project-description">
+              Conducted gap analysis on propulsion for suborbital and orbital spaceplanes. Selected optimal hypergolic fuel/oxidizer pairings based on specific impulse ($I_{sp}$), storability, toxicity, and procurement constraints. Designed thruster parameters using RPA and created SolidWorks injector CAD models.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Hypergolic Propellants</span>
+              <span class="tag">RPA Software</span>
+              <span class="tag">SolidWorks Injector</span>
+              <span class="tag">Spaceplane Thrusters</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="andurax">View Specs & CAD</button>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="glass-panel project-card">
+          <div>
+            <div class="project-badge">POLITECNICO DI MILANO // MSC</div>
+            <h3 class="project-card-title">MAVEN Mars Mission Reverse Engineering</h3>
+            <p class="project-description">
+              Reconstructed subsystem design rationale and preliminary sizing for NASA's MAVEN Mars orbiter across propulsion, TTMTC, ADCS, TCS, EPS, and OBDH subsystems. Validated reverse engineering sizing metrics against official MAVEN mission flight data.
+            </p>
+            <div class="project-tags">
+              <span class="tag">NASA MAVEN</span>
+              <span class="tag">Subsystem Sizing</span>
+              <span class="tag">ADCS & TCS</span>
+              <span class="tag">Orbiter Systems</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn btn-outline btn-sim-interact" data-project="maven">View Subsystem Sizing</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-tag">// CAREER & ACADEMIC MISSION LOG</span>
+        <h2 class="section-title">Experience & Education</h2>
+      </div>
+      <div class="timeline-grid">
+        
+        <!-- Experience -->
+        <div>
+          <h3 class="timeline-column-title">💼 Professional Experience</h3>
+          <div class="timeline-items">
+            
+            <div class="glass-panel timeline-item">
+              <div class="timeline-date">JUL 2026 – AUG 2026 | SOFIA, BULGARIA</div>
+              <h4 class="timeline-title">Space Cadet, Team Lead</h4>
+              <div class="timeline-subtitle">
+                <span>Space Challenges Program, EnduroSat</span>
+              </div>
+              <ul class="timeline-list">
+                <li>Led AIT of an 8U CubeSat platform using real EnduroSat Gen bus hardware and Spacedev software.</li>
+                <li>Integrated 360° rotating camera mount payload mechanism; verified mechanical, actuation, and optical performance.</li>
+                <li>Executed end-to-end functional testing, 360° camera rotation, image acquisition, and data downlink to Ground Station.</li>
+              </ul>
+            </div>
+
+            <div class="glass-panel timeline-item">
+              <div class="timeline-date">MAR 2026 – PRESENT | MILAN, ITALY</div>
+              <h4 class="timeline-title">Research Assistant</h4>
+              <div class="timeline-subtitle">
+                <span>Space Propulsion Lab (SpLab), Politecnico di Milano</span>
+              </div>
+              <ul class="timeline-list">
+                <li>Responsible for recrystallization and sieving of ammonium sulphate for solid propellant research.</li>
+                <li>Verified granulometry against target size distribution specifications under Prof. Filippo Maggi's supervision.</li>
+              </ul>
+            </div>
+
+            <div class="glass-panel timeline-item">
+              <div class="timeline-date">SEPT 2024 – JAN 2025 | REMOTE</div>
+              <h4 class="timeline-title">Propulsion Intern</h4>
+              <div class="timeline-subtitle">
+                <span>AnduraX</span>
+              </div>
+              <ul class="timeline-list">
+                <li>Conducted literature review & gap analysis on propulsion for suborbital and orbital spaceplane concepts.</li>
+                <li>Selected hypergolic fuel/oxidiser pairings based on $I_{sp}$, toxicity, and procurement.</li>
+                <li>Applied RPA for thruster design and modeled preliminary injector CAD using SolidWorks.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <h3 class="timeline-column-title">🎓 Academic Background</h3>
+          <div class="timeline-items">
+
+            <div class="glass-panel timeline-item">
+              <div class="timeline-date">SEPT 2025 – PRESENT | MILAN, ITALY</div>
+              <h4 class="timeline-title">MSc Space Engineering</h4>
+              <div class="timeline-subtitle">
+                <span>Politecnico di Milano</span>
+              </div>
+              <ul class="timeline-list">
+                <li>MAVEN Mars Mission reverse engineering across propulsion, ADCS, TCS, EPS, OBDH.</li>
+                <li>100 kN solid rocket motor heat transfer characterization and water jacket design.</li>
+                <li>Simulated 200 kg minisatellite ADCS in MATLAB/Simulink (LQR/LQE, detumbling, nadir pointing).</li>
+              </ul>
+            </div>
+
+            <div class="glass-panel timeline-item">
+              <div class="timeline-date">SEPT 2021 – JUN 2024 | LONDON, UK</div>
+              <h4 class="timeline-title">BEng Aerospace Engineering with Space Tech</h4>
+              <div class="timeline-subtitle">
+                <span>Kingston University (1st Class Honours)</span>
+              </div>
+              <ul class="timeline-list">
+                <li>Dissertation: Analysis of ECT tomography data on hybrid rocket engine hot/cold flow test fires.</li>
+                <li>Preliminary design of a 3U CubeSat in 500km SSO for urban heat mapping (STK & GMAT).</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Matrix Section -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-tag">// CAPABILITIES & SOFTWARE SUITE</span>
+        <h2 class="section-title">Engineering Systems Matrix</h2>
+      </div>
+
+      <div class="skills-filter">
+        <button class="filter-btn active" data-category="all">All Tools</button>
+        <button class="filter-btn" data-category="engineering">Engineering Tools</button>
+        <button class="filter-btn" data-category="programming">Programming & Math</button>
+        <button class="filter-btn" data-category="standards">ECSS & Docs</button>
+        <button class="filter-btn" data-category="lab">Lab & Hands-On</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-chip" data-category="engineering">
+          <div class="skill-icon">CAD</div>
+          <div class="skill-info">
+            <h4>SolidWorks</h4>
+            <p>3D Injector & Bus Modeling</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="engineering">
+          <div class="skill-icon">CFD</div>
+          <div class="skill-info">
+            <h4>ANSYS (FEA & CFD)</h4>
+            <p>Thermal & Structural Analysis</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="engineering">
+          <div class="skill-icon">STK</div>
+          <div class="skill-info">
+            <h4>Systems Tool Kit (STK)</h4>
+            <p>Orbital Propagation & Coverage</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="engineering">
+          <div class="skill-icon">GMAT</div>
+          <div class="skill-info">
+            <h4>NASA GMAT</h4>
+            <p>Mission Trajectory Sizing</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="engineering">
+          <div class="skill-icon">RPA</div>
+          <div class="skill-info">
+            <h4>NASA CEA & RPA</h4>
+            <p>Rocket Propulsion Analysis</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="programming">
+          <div class="skill-icon">MAT</div>
+          <div class="skill-info">
+            <h4>MATLAB</h4>
+            <p>Orbital & ADCS Simulation</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="programming">
+          <div class="skill-icon">SIM</div>
+          <div class="skill-info">
+            <h4>Simulink</h4>
+            <p>LQR/LQE Control Algorithms</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="standards">
+          <div class="skill-icon">ECSS</div>
+          <div class="skill-info">
+            <h4>ECSS Standards</h4>
+            <p>European Space Standards</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="standards">
+          <div class="skill-icon">DOC</div>
+          <div class="skill-info">
+            <h4>PDR / CDR / CONOPS</h4>
+            <p>ICR, TRR, FRR Systems Reports</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="lab">
+          <div class="skill-icon">CNC</div>
+          <div class="skill-info">
+            <h4>CNC & Lathe Operation</h4>
+            <p>Precision Metal Fabrication</p>
+          </div>
+        </div>
+
+        <div class="skill-chip" data-category="lab">
+          <div class="skill-icon">DAQ</div>
+          <div class="skill-info">
+            <h4>Data Acquisition (DAQ)</h4>
+            <p>Rocket Test Bench Operation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruiter Portal & Contact Section -->
+  <section id="recruiter-hub">
+    <div class="container">
+      <div class="glass-panel recruiter-hub">
+        <h2 class="recruiter-title">Recruiter Mission Control</h2>
+        <p class="recruiter-text">
+          Looking for a Space Engineer experienced in satellite AIT, rocket propulsion, or orbital mechanics? 
+          Get in touch directly or view the official resume credentials.
+        </p>
+        <div class="recruiter-actions">
+          <a href="mailto:golwalaaayush@gmail.com" class="btn btn-primary">✉️ Send Email Direct</a>
+          <a href="https://www.linkedin.com/in/aayush-golwala" target="_blank" rel="noopener" class="btn btn-outline">🌐 LinkedIn Profile</a>
+          <button class="btn btn-outline" id="copy-email-btn">📋 Copy Email Address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Aayush Golwala | MSc Space Engineering | Politecnico di Milano</p>
+      <p style="margin-top: 8px; color: var(--text-dim);">Reference: Prof. Filippo Maggi (SpLab, Politecnico di Milano: filippo.maggi@polimi.it)</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: FREE HOSTING GUIDE -->
+  <div class="modal-backdrop" id="hosting-modal">
+    <div class="glass-panel modal-content">
+      <button class="modal-close">&times;</button>
+      <h2 style="font-family: var(--font-heading); color: var(--accent-cyan); margin-bottom: 16px;">🚀 How to Host This Website for Free (0 Experience Needed)</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">
+        You do <strong>not</strong> need any coding knowledge or website hosting experience! Here are the 3 simplest ways to host this portfolio for free in less than 2 minutes so you can send a link to recruiters:
+      </p>
+
+      <div style="background: rgba(0,240,255,0.05); border: 1px solid rgba(0,240,255,0.2); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+        <h3 style="color: #fff; margin-bottom: 8px;">⚡ Option 1: Vercel (Easiest & Fastest - 1 Minute)</h3>
+        <ol style="padding-left: 20px; color: var(--text-muted); line-height: 1.8;">
+          <li>Go to <a href="https://vercel.com/signup" target="_blank" style="color: var(--accent-cyan);">vercel.com</a> and sign up for a free account.</li>
+          <li>Once logged in, drag and drop this portfolio folder directly into the Vercel upload box.</li>
+          <li>Click <strong>Deploy</strong>. Vercel will instantly generate your live link (e.g., <code>aayush-golwala.vercel.app</code>)!</li>
+        </ol>
+      </div>
+
+      <div style="background: rgba(123,44,191,0.1); border: 1px solid rgba(123,44,191,0.3); padding: 20px; border-radius: 12px; margin-bottom: 16px;">
+        <h3 style="color: #fff; margin-bottom: 8px;">🐙 Option 2: GitHub Pages (Free Forever)</h3>
+        <ol style="padding-left: 20px; color: var(--text-muted); line-height: 1.8;">
+          <li>Create a free account at <a href="https://github.com" target="_blank" style="color: var(--accent-cyan);">github.com</a>.</li>
+          <li>Create a new repository named <code>aayush-golwala.github.io</code>.</li>
+          <li>Click "Upload files" and drag <code>index.html</code>, <code>styles.css</code>, and <code>script.js</code> into GitHub.</li>
+          <li>Your website will be live automatically at <code>https://aayush-golwala.github.io</code>!</li>
+        </ol>
+      </div>
+
+      <div style="background: rgba(0,255,157,0.05); border: 1px solid rgba(0,255,157,0.2); padding: 20px; border-radius: 12px;">
+        <h3 style="color: #fff; margin-bottom: 8px;">💧 Option 3: Netlify Drop</h3>
+        <ol style="padding-left: 20px; color: var(--text-muted); line-height: 1.8;">
+          <li>Go to <a href="https://app.netlify.com/drop" target="_blank" style="color: var(--accent-cyan);">app.netlify.com/drop</a>.</li>
+          <li>Drag your portfolio folder into the circle.</li>
+          <li>Your site is instant live and ready to share!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESUME VIEWER -->
+  <div class="modal-backdrop" id="resume-modal">
+    <div class="glass-panel modal-content" style="max-width: 900px;">
+      <button class="modal-close">&times;</button>
+      <h2 style="font-family: var(--font-heading); color: var(--accent-cyan); margin-bottom: 16px;">📄 Official Resume - Aayush Golwala</h2>
+      <iframe src="Resume_Aayush_Golwala.pdf" style="width: 100%; height: 600px; border: 1px solid var(--border-glass); border-radius: 8px;"></iframe>
+      <div style="margin-top: 16px; text-align: right;">
+        <a href="Resume_Aayush_Golwala.pdf" download class="btn btn-primary">⬇️ Download PDF Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
